@@ -10,10 +10,7 @@ import (
 	"github.com/soroworks/soroprobe/internal/probe"
 )
 
-
-
 func TestBaselineJSONRoundTrip(t *testing.T) {
-	t.Parallel()
 
 	orig := probe.Baseline{}
 

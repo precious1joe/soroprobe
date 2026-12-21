@@ -10,6 +10,16 @@ import (
 )
 
 
+
+
+
+func TestLoadEdgeCases(t *testing.T) {
+	t.Parallel()
+
+	cfg, err := config.Load("")
+		assert.Error(t, err)
+	assert.Nil(t, cfg)
+}
 func TestLoadEdgeCasesAdditional(t *testing.T) {
 	data := []struct {
 		name    string
@@ -40,10 +50,4 @@ func TestLoadEdgeCasesAdditional(t *testing.T) {
 	})
 	}
 }
-func TestLoadEdgeCases(t *testing.T) {
-	t.Parallel()
 
-	cfg, err := config.Load("")
-		assert.Error(t, err)
-	assert.Nil(t, cfg)
-}

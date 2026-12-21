@@ -10,7 +10,6 @@ import (
 
 
 // ExampleEncodeKey demonstrates encoding a Stellar ledger key.
-// ExampleEncodeKey demonstrates encoding a Stellar ledger key.
 func ExampleEncodeKey() {
 	contract, err := stellar.ParseContractID("CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC")
 	if err != nil {
