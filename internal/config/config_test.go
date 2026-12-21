@@ -164,6 +164,80 @@ func TestLoadMissingExplicitFileIsAnError(t *testing.T) {
 	require.Error(t, err)
 }
 
+func TestLoadEdgeCasesTable(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name    string
+		setup   func(t *testing.T) string
+		werr    string
+		check   func(t *testing.T, cfg config.Config)
+	}{
+		{
+			name: "empty file input gives defaults",
+			setup: func(t *testing.T) string {
+				return writeConfig(t, "")
+			},
+			check: func(t *testing.T, cfg config.Config) {
+				assert.Equal(t, config.Default(), cfg)
+			},
+		},
+		{
+			name: "whitespace only file gives defaults",
+			setup: func(t *testing.T) string {
+				return writeConfig(t, "   \n\t  ")
+			},
+			check: func(t *testing.T, cfg config.Config) {
+				assert.Equal(t, config.Default(), cfg)
+			},
+		},
+		{
+			name: "malformed json syntax is rejected",
+			setup: func(t *testing.T) string {
+				return writeConfig(t, "{\"rpc_url\": \"https://rpc.example.com\"")
+			},
+			werr: "decode config",
+		},
+		{
+			name: "invalid field type in json is rejected",
+			setup: func(t *testing.T) string {
+				return writeConfig(t, "{\"timeout\": \"not-a-duration\"}")
+			},
+			werr: "timeout",
+		},
+		{
+			name: "boundary values for thresholds are accepted",
+			setup: func(t *testing.T) string {
+				return writeConfig(t, `{
+					"warn_ledgers": 100,
+					"critical_ledgers": 100
+				}`)
+			},
+			check: func(t *testing.T, cfg config.Config) {
+				assert.EqualValues(t, 100, cfg.WarnLedgers)
+				assert.EqualValues(t, 100, cfg.CriticalLedgers)
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			path := tt.setup(t)
+			cfg, err := config.Load(path)
+			if tt.werr != "" {
+				require.Error(t, err)
+				assert.Contains(t, err.Error(), tt.werr)
+				return
+			}
+			require.NoError(t, err)
+			if tt.check != nil {
+				tt.check(t, cfg)
+			}
+		})
+	}
+}
+
 func TestLoadFromFile(t *testing.T) {
 	path := writeConfig(t, `{
 		"rpc_url": "https://rpc.example.com",

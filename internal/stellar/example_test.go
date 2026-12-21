@@ -28,6 +28,26 @@ func ExampleInstanceKey() {
 	// ContractDataDurabilityPersistent
 }
 
+// ExampleEncodeKey serializes a LedgerKey to its base64 form.
+func ExampleEncodeKey() {
+	contract, err := stellar.ParseContractID("CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC")
+	if err != nil {
+		fmt.Println("error:", err)
+		return
+	}
+
+	key := stellar.InstanceKey(contract)
+	encoded, err := stellar.EncodeKey(key)
+	if err != nil {
+		fmt.Println("error:", err)
+		return
+	}
+
+	fmt.Println(len(encoded) > 0)
+	// Output:
+	// true
+}
+
 // ExampleBuildExtendFootprintTx builds an unsigned envelope that extends a
 // contract instance's TTL, then decodes it to show what it holds.
 func ExampleBuildExtendFootprintTx() {
