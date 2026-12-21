@@ -19,7 +19,6 @@ import (
 )
 
 
-
 func TestLoadEdgeCases(t *testing.T) {
 	t.Parallel()
 

@@ -27,14 +27,6 @@ import (
 
 
 
-
-
-
-// ExampleNewRegistry is defined in scval_example_test.go
-
-
-
-
 // ExampleNewRegistry demonstrates creating a new registry and encoding a value.
 func ExampleNewRegistry() {
 	reg := scval.NewRegistry()
@@ -50,7 +42,6 @@ func ExampleNewRegistry() {
 	// Output:
 	// 42
 }
-// BenchmarkNewRegistry tracks the cost of building the default codec with all
 // built-in encoders installed.
 const (
 	testAccount  = "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF"
