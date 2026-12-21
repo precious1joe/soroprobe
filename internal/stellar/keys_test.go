@@ -1,8 +1,10 @@
 package stellar_test
 
 import (
-	_ "github.com/soroworks/soroprobe/internal/stellar"
+	"testing"
 	"fmt"
+
+	"github.com/soroworks/soroprobe/internal/stellar"
 )
 
 
@@ -20,4 +22,7 @@ func ExampleEncodeKey() {
 	fmt.Println(len(encoded) > 0)
 	// Output:
 	// true
+}
+func TestKeyEncodingDummy(t *testing.T) {
+	// keys_test.go stub to avoid empty file or duplicate ExampleEncodeKey
 }
