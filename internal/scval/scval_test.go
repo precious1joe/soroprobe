@@ -16,6 +16,29 @@ import (
 	"github.com/soroworks/soroprobe/internal/scval"
 )
 
+
+
+
+
+
+
+// BenchmarkNewRegistry tracks the cost of building the default codec with all
+// built-in encoders installed.
+// ExampleNewRegistry demonstrates creating a new registry and encoding a value.
+func ExampleNewRegistry() {
+	reg := scval.NewRegistry()
+	val, err := reg.Encode("u32:42")
+	if err != nil {
+		panic(err)
+	}
+	decoded, err := reg.Decode(val)
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(decoded)
+	// Output:
+	// 42
+}
 const (
 	testAccount  = "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF"
 	testContract = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
@@ -23,6 +46,7 @@ const (
 
 // BenchmarkNewRegistry tracks the cost of building the default codec with all
 // built-in encoders installed.
+
 func BenchmarkNewRegistry(b *testing.B) {
 	b.ReportAllocs()
 	var reg *scval.Registry
