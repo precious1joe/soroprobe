@@ -1,16 +1,18 @@
 package probe_test
 
 import (
-	"context"
+	"encoding/json"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/soroworks/soroprobe/internal/health"
 	"github.com/soroworks/soroprobe/internal/probe"
+	"context"
+	"github.com/soroworks/soroprobe/internal/health"
 	"github.com/soroworks/soroprobe/internal/stellar/stellartest"
 )
+
 
 // percent returns a pointer to v, for the threshold arguments.
 func percent(v float64) *float64 { return &v }
@@ -234,4 +236,18 @@ func TestSimulateWithoutABaselineHasNoComparison(t *testing.T) {
 	})
 	require.NoError(t, err)
 	assert.Nil(t, result.Comparison)
+}
+func TestBaselineJSONRoundTrip(t *testing.T) {
+	t.Parallel()
+
+	orig := probe.Baseline{}
+
+	data, err := json.Marshal(orig)
+	require.NoError(t, err)
+
+	var decoded probe.Baseline
+	err = json.Unmarshal(data, &decoded)
+	require.NoError(t, err)
+
+	assert.Equal(t, orig, decoded)
 }
