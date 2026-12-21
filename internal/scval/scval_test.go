@@ -33,6 +33,8 @@ import (
 // ExampleNewRegistry is defined in scval_example_test.go
 
 
+
+
 // ExampleNewRegistry demonstrates creating a new registry and encoding a value.
 func ExampleNewRegistry() {
 	reg := scval.NewRegistry()
