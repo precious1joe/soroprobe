@@ -23,6 +23,8 @@ import (
 // built-in encoders installed.
 
 
+
+
 // BenchmarkNewRegistry tracks the cost of building the default codec with all
 // built-in encoders installed.
 // ExampleNewRegistry demonstrates creating a new registry and encoding a value.

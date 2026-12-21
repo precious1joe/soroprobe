@@ -10,6 +10,7 @@ import (
 	"github.com/soroworks/soroprobe/internal/config"
 )
 
+
 func TestLoadEdgeCases(t *testing.T) {
 	data := []struct {
 		name    string
@@ -40,3 +41,4 @@ func TestLoadEdgeCases(t *testing.T) {
 	})
 	}
 }
+
