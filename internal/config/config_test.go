@@ -19,6 +19,14 @@ import (
 )
 
 
+
+func TestLoadEdgeCases(t *testing.T) {
+	t.Parallel()
+
+	cfg, err := config.Load("")
+	assert.Error(t, err)
+	assert.Nil(t, cfg)
+}
 // writeConfig writes a config file into a temp dir and returns its path.
 func writeConfig(t *testing.T, body string) string {
 	t.Helper()
@@ -928,11 +936,4 @@ func TestConfigMarshalsAndUnmarshals(t *testing.T) {
 	require.NoError(t, json.Unmarshal(data, &decoded))
 
 	assert.Equal(t, original, decoded)
-}
-func TestLoadEdgeCases(t *testing.T) {
-	t.Parallel()
-
-	cfg, err := config.Load("")
-	assert.Error(t, err)
-	assert.Nil(t, cfg)
 }
