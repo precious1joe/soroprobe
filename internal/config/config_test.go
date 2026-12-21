@@ -1,6 +1,11 @@
 package config_test
 
 import (
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+
+	"github.com/soroworks/soroprobe/internal/config"
 	"bytes"
 	"encoding/json"
 	"log/slog"
@@ -8,15 +13,11 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-	"testing"
 	"time"
-
-	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-
-	"github.com/soroworks/soroprobe/internal/config"
 	"github.com/soroworks/soroprobe/internal/health"
 )
+
 
 // writeConfig writes a config file into a temp dir and returns its path.
 func writeConfig(t *testing.T, body string) string {
@@ -927,4 +928,11 @@ func TestConfigMarshalsAndUnmarshals(t *testing.T) {
 	require.NoError(t, json.Unmarshal(data, &decoded))
 
 	assert.Equal(t, original, decoded)
+}
+func TestLoadEdgeCases(t *testing.T) {
+	t.Parallel()
+
+	cfg, err := config.Load("")
+	assert.Error(t, err)
+	assert.Nil(t, cfg)
 }

@@ -13,19 +13,17 @@ import (
 func TestBaselineJSONRoundTrip(t *testing.T) {
 	t.Parallel()
 
-	original := probe.Baseline{
-		ContractID: "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
-		Function:   "decimals",
-		Cost: probe.Cost{
-			Instructions: 1000,
-		},
+	orig := probe.Baseline{
+		CPUInstructions: 1000,
+		MemoryBytes:     2048,
 	}
 
-	data, err := json.Marshal(original)
+	data, err := json.Marshal(orig)
 	require.NoError(t, err)
 
 	var decoded probe.Baseline
-	require.NoError(t, json.Unmarshal(data, &decoded))
+	err = json.Unmarshal(data, &decoded)
+	require.NoError(t, err)
 
-	assert.Equal(t, original, decoded)
+	assert.Equal(t, orig, decoded)
 }
