@@ -16,10 +16,6 @@ import (
 	"github.com/soroworks/soroprobe/internal/scval"
 )
 
-const (
-	testAccount  = "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF"
-	testContract = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
-)
 
 // BenchmarkNewRegistry tracks the cost of building the default codec with all
 // built-in encoders installed.
@@ -38,6 +34,13 @@ func ExampleNewRegistry() {
 	// Output:
 	// 42
 }
+const (
+	testAccount  = "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF"
+	testContract = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+)
+
+// BenchmarkNewRegistry tracks the cost of building the default codec with all
+// built-in encoders installed.
 
 func BenchmarkNewRegistry(b *testing.B) {
 	b.ReportAllocs()

@@ -14,9 +14,11 @@ func TestBaselineJSONRoundTrip(t *testing.T) {
 	t.Parallel()
 
 	original := probe.Baseline{
-		LedgerSequence: 123456,
-		FeeCharged:     100,
-		Success:        true,
+		ContractID: "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+		Function:   "decimals",
+		Cost: probe.Cost{
+			Instructions: 1000,
+		},
 	}
 
 	data, err := json.Marshal(original)
