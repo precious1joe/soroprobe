@@ -84,7 +84,10 @@ func ExampleEncodeKey() {
 		panic(err)
 	}
 	key := stellar.InstanceKey(contract)
-	encoded := stellar.EncodeKey(key)
+	encoded, err := stellar.EncodeKey(key)
+	if err != nil {
+		panic(err)
+	}
 	fmt.Println(len(encoded) > 0)
 	// Output:
 	// true
