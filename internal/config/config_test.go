@@ -196,7 +196,7 @@ func TestLoadEdgeCasesTable(t *testing.T) {
 			setup: func(t *testing.T) string {
 				return writeConfig(t, "{\"rpc_url\": \"https://rpc.example.com\"")
 			},
-			werr: "decode config",
+			werr: "parse config file",
 		},
 		{
 			name: "invalid field type in json is rejected",
