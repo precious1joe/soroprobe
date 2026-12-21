@@ -1,10 +1,8 @@
 package scval_test
 
-import (
-	"fmt"
+import "fmt"
+import "github.com/soroworks/soroprobe/internal/scval"
 
-	"github.com/soroworks/soroprobe/internal/scval"
-)
 
 // ExampleNewRegistry demonstrates creating a new registry and encoding a value.
 func ExampleNewRegistry() {
