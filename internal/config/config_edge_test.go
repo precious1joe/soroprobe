@@ -11,9 +11,7 @@ import (
 )
 
 func TestLoadEdgeCases(t *testing.T) {
-	t.Parallel()
-
-	tests := []struct {
+	data := []struct {
 		name    string
 		input   string
 		want    bool
@@ -31,9 +29,8 @@ func TestLoadEdgeCases(t *testing.T) {
 		},
 	}
 
-	for _, tt := range tests {
+	for _, tt := range data {
 		t.Run(tt.name, func(t *testing.T) {
-			t.Parallel()
 			_, err := config.Load(strings.NewReader(tt.input))
 			if tt.want {
 				require.NoError(t, err)

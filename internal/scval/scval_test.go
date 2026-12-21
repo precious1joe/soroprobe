@@ -21,6 +21,10 @@ import (
 
 // BenchmarkNewRegistry tracks the cost of building the default codec with all
 // built-in encoders installed.
+
+
+// BenchmarkNewRegistry tracks the cost of building the default codec with all
+// built-in encoders installed.
 // ExampleNewRegistry demonstrates creating a new registry and encoding a value.
 func ExampleNewRegistry() {
 	reg := scval.NewRegistry()
@@ -36,7 +40,6 @@ func ExampleNewRegistry() {
 	// Output:
 	// 42
 }
-
 const (
 	testAccount  = "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF"
 	testContract = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
