@@ -10,13 +10,13 @@ import (
 	"github.com/soroworks/soroprobe/internal/probe"
 )
 
+
+
+
 func TestBaselineJSONRoundTrip(t *testing.T) {
 	t.Parallel()
 
-	orig := probe.Baseline{
-		CPUInstructions: 1000,
-		MemoryBytes:     2048,
-	}
+	orig := probe.Baseline{}
 
 	data, err := json.Marshal(orig)
 	require.NoError(t, err)

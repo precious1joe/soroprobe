@@ -3,10 +3,17 @@ package stellar_test
 import (
 	"fmt"
 
-	"github.com/stretchr/testify/assert"
-
 	"github.com/soroworks/soroprobe/internal/stellar"
 )
+
+// ExampleEncodeKey demonstrates encoding a Stellar ledger key.
+
+
+
+
+
+
+
 
 // ExampleEncodeKey demonstrates encoding a Stellar ledger key.
 func ExampleEncodeKey() {
@@ -23,8 +30,3 @@ func ExampleEncodeKey() {
 	// Output:
 	// true
 }
-
-
-
-
-
