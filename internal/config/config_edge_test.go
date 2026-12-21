@@ -1,7 +1,6 @@
 package config_test
 
 import (
-	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -32,7 +31,7 @@ func TestLoadEdgeCases(t *testing.T) {
 
 	for _, tt := range data {
 		t.Run(tt.name, func(t *testing.T) {
-			_, err := config.Load(strings.NewReader(tt.input))
+			_, err := config.Load(tt.input)
 			if tt.want {
 				require.NoError(t, err)
 			} else {
