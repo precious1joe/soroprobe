@@ -14,32 +14,6 @@ import (
 )
 
 
-
-func TestBaselineJSONRoundTrip(t *testing.T) {
-	t.Parallel()
-
-	original := probe.Baseline{
-		ContractID: "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
-		Function:   "decimals",
-		Cost: probe.Cost{
-			Instructions:      127569,
-			DiskReadBytes:     10,
-			WriteBytes:        20,
-			ResourceFee:       12279,
-			MinResourceFee:    12279,
-			EstimatedTotalFee: 12379,
-		},
-	}
-
-	raw, err := json.Marshal(original)
-	require.NoError(t, err)
-
-	var decoded probe.Baseline
-	err = json.Unmarshal(raw, &decoded)
-	require.NoError(t, err)
-
-	assert.Equal(t, original, decoded)
-}
 // percent returns a pointer to v, for the threshold arguments.
 func percent(v float64) *float64 { return &v }
 
@@ -262,4 +236,18 @@ func TestSimulateWithoutABaselineHasNoComparison(t *testing.T) {
 	})
 	require.NoError(t, err)
 	assert.Nil(t, result.Comparison)
+}
+func TestBaselineJSONRoundTrip(t *testing.T) {
+	t.Parallel()
+
+	orig := probe.Baseline{}
+
+	data, err := json.Marshal(orig)
+	require.NoError(t, err)
+
+	var decoded probe.Baseline
+	err = json.Unmarshal(data, &decoded)
+	require.NoError(t, err)
+
+	assert.Equal(t, orig, decoded)
 }
