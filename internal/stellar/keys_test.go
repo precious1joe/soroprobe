@@ -1,10 +1,10 @@
 package stellar_test
 
 import (
+	_ "github.com/soroworks/soroprobe/internal/stellar"
 	"fmt"
-
-	"github.com/soroworks/soroprobe/internal/stellar"
 )
+
 
 // ExampleEncodeKey demonstrates encoding a Stellar ledger key.
 func ExampleEncodeKey() {
