@@ -3,10 +3,10 @@ package stellar_test
 import (
 	"fmt"
 
-	"github.com/stellar/go-stellar-sdk/xdr"
-
 	"github.com/soroworks/soroprobe/internal/stellar"
+	"github.com/stellar/go-stellar-sdk/xdr"
 )
+
 
 // ExampleInstanceKey builds the ledger key for a contract's instance entry,
 // which is the persistent ContractData entry keyed by
@@ -77,3 +77,4 @@ func ExampleBuildExtendFootprintTx() {
 	// read-only entries: 1
 	// read-write entries: 0
 }
+
