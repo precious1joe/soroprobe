@@ -6,6 +6,9 @@ import (
 	"github.com/soroworks/soroprobe/internal/scval"
 )
 
+
+
+
 // ExampleNewRegistry demonstrates creating a new registry and encoding a value.
 func ExampleNewRegistry() {
 	reg := scval.NewRegistry()
