@@ -8,6 +8,20 @@ import (
 	"github.com/soroworks/soroprobe/internal/stellar"
 )
 
+
+// ExampleEncodeKey encodes a contract's instance ledger key to its base64 XDR form.
+func ExampleEncodeKey() {
+	contract, err := stellar.ParseContractID("CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC")
+	if err != nil {
+		panic(err)
+	}
+	encoded, err := stellar.EncodeKey(stellar.InstanceKey(contract))
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(len(encoded) > 0)
+	// Output: true
+}
 // ExampleInstanceKey builds the ledger key for a contract's instance entry,
 // which is the persistent ContractData entry keyed by
 // ScvLedgerKeyContractInstance.
@@ -92,16 +106,4 @@ func ExampleDataKey() {
 	// LedgerEntryTypeContractData
 }
 
-// ExampleEncodeKey encodes a contract's instance ledger key to its base64 XDR form.
-func ExampleEncodeKey() {
-	contract, err := stellar.ParseContractID("CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC")
-	if err != nil {
-		panic(err)
-	}
-	encoded, err := stellar.EncodeKey(stellar.InstanceKey(contract))
-	if err != nil {
-		panic(err)
-	}
-	fmt.Println(len(encoded) > 0)
-	// Output: true
-}
+

@@ -6,6 +6,9 @@ import (
 	"github.com/soroworks/soroprobe/internal/scval"
 )
 
+
+
+
 // ExampleNewRegistry builds the default registry and round-trips a value
 // through Encode and Decode.
 func ExampleNewRegistry() {
