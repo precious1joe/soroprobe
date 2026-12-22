@@ -36,7 +36,6 @@ func TestBaselineMarshalsAndUnmarshals(t *testing.T) {
 		t.Fatalf("round trip mismatch:\noriginal: %#v\ndecoded:  %#v", original, decoded)
 	}
 }
-
 func TestCostChangeMarshalsAndUnmarshals(t *testing.T) {
 	t.Parallel()
 

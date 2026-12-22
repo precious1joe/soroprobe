@@ -3,10 +3,10 @@ package stellar_test
 import (
 	"fmt"
 
-	"github.com/soroworks/soroprobe/internal/stellar"
 	"github.com/stellar/go-stellar-sdk/xdr"
-)
 
+	"github.com/soroworks/soroprobe/internal/stellar"
+)
 
 // ExampleInstanceKey builds the ledger key for a contract's instance entry,
 // which is the persistent ContractData entry keyed by
@@ -77,18 +77,31 @@ func ExampleBuildExtendFootprintTx() {
 	// read-only entries: 1
 	// read-write entries: 0
 }
-// ExampleEncodeKey demonstrates encoding a Stellar ledger key.
+
+// ExampleDataKey builds the ledger key for a contract data entry.
+func ExampleDataKey() {
+	contract, err := stellar.ParseContractID("CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC")
+	if err != nil {
+		fmt.Println("error:", err)
+		return
+	}
+	val := xdr.ScVal{Type: xdr.ScValTypeScvVoid}
+	key := stellar.DataKey(contract, val, xdr.ContractDataDurabilityPersistent)
+	fmt.Println(key.Type)
+	// Output:
+	// LedgerEntryTypeContractData
+}
+
+// ExampleEncodeKey encodes a contract's instance ledger key to its base64 XDR form.
 func ExampleEncodeKey() {
 	contract, err := stellar.ParseContractID("CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC")
 	if err != nil {
 		panic(err)
 	}
-	key := stellar.InstanceKey(contract)
-	encoded, err := stellar.EncodeKey(key)
+	encoded, err := stellar.EncodeKey(stellar.InstanceKey(contract))
 	if err != nil {
 		panic(err)
 	}
 	fmt.Println(len(encoded) > 0)
-	// Output:
-	// true
+	// Output: true
 }

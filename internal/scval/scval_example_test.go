@@ -6,10 +6,8 @@ import (
 	"github.com/soroworks/soroprobe/internal/scval"
 )
 
-
-
-
-// ExampleNewRegistry demonstrates creating a new registry and encoding a value.
+// ExampleNewRegistry builds the default registry and round-trips a value
+// through Encode and Decode.
 func ExampleNewRegistry() {
 	reg := scval.NewRegistry()
 	val, err := reg.Encode("u32:42")
@@ -21,6 +19,5 @@ func ExampleNewRegistry() {
 		panic(err)
 	}
 	fmt.Println(decoded)
-	// Output:
-	// 42
+	// Output: 42
 }

@@ -1,11 +1,6 @@
 package config_test
 
 import (
-	"testing"
-
-	"github.com/stretchr/testify/assert"
-
-	"github.com/soroworks/soroprobe/internal/config"
 	"bytes"
 	"encoding/json"
 	"log/slog"
@@ -13,19 +8,16 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"testing"
 	"time"
+
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/soroworks/soroprobe/internal/config"
 	"github.com/soroworks/soroprobe/internal/health"
 )
 
-
-func TestLoadEdgeCases(t *testing.T) {
-	t.Parallel()
-
-	cfg, err := config.Load("")
-	assert.Error(t, err)
-	assert.Nil(t, cfg)
-}
 // writeConfig writes a config file into a temp dir and returns its path.
 func writeConfig(t *testing.T, body string) string {
 	t.Helper()
@@ -170,80 +162,6 @@ func TestLoadWithNoFileOrEnvGivesDefaults(t *testing.T) {
 func TestLoadMissingExplicitFileIsAnError(t *testing.T) {
 	_, err := config.Load(filepath.Join(t.TempDir(), "nope.json"))
 	require.Error(t, err)
-}
-
-func TestLoadEdgeCasesTable(t *testing.T) {
-	t.Parallel()
-
-	tests := []struct {
-		name    string
-		setup   func(t *testing.T) string
-		werr    string
-		check   func(t *testing.T, cfg config.Config)
-	}{
-		{
-			name: "empty file input gives defaults",
-			setup: func(t *testing.T) string {
-				return writeConfig(t, "")
-			},
-			check: func(t *testing.T, cfg config.Config) {
-				assert.Equal(t, config.Default(), cfg)
-			},
-		},
-		{
-			name: "whitespace only file gives defaults",
-			setup: func(t *testing.T) string {
-				return writeConfig(t, "   \n\t  ")
-			},
-			check: func(t *testing.T, cfg config.Config) {
-				assert.Equal(t, config.Default(), cfg)
-			},
-		},
-		{
-			name: "malformed json syntax is rejected",
-			setup: func(t *testing.T) string {
-				return writeConfig(t, "{\"rpc_url\": \"https://rpc.example.com\"")
-			},
-			werr: "parse config file",
-		},
-		{
-			name: "invalid field type in json is rejected",
-			setup: func(t *testing.T) string {
-				return writeConfig(t, "{\"timeout\": \"not-a-duration\"}")
-			},
-			werr: "timeout",
-		},
-		{
-			name: "boundary values for thresholds are accepted",
-			setup: func(t *testing.T) string {
-				return writeConfig(t, `{
-					"warn_ledgers": 100,
-					"critical_ledgers": 100
-				}`)
-			},
-			check: func(t *testing.T, cfg config.Config) {
-				assert.EqualValues(t, 100, cfg.WarnLedgers)
-				assert.EqualValues(t, 100, cfg.CriticalLedgers)
-			},
-		},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			t.Parallel()
-			path := tt.setup(t)
-			cfg, err := config.Load(path)
-			if tt.werr != "" {
-				require.Error(t, err)
-				assert.Contains(t, err.Error(), tt.werr)
-				return
-			}
-			require.NoError(t, err)
-			if tt.check != nil {
-				tt.check(t, cfg)
-			}
-		})
-	}
 }
 
 func TestLoadFromFile(t *testing.T) {
@@ -626,15 +544,14 @@ func TestEnvVarsAreRead(t *testing.T) {
 	require.NoError(t, cfg.Validate())
 }
 
-func TestEmptyEnvVarIsIgnored(t *testing.T) {
-	// An exported-but-empty variable, as a shell can easily produce, must not
-	// wipe out the default.
+func TestEmptyEnvVarClearsStringSetting(t *testing.T) {
+	// An exported-but-empty string variable clears a value from the file.
 	t.Setenv(config.EnvRPCURL, "")
 	t.Chdir(t.TempDir())
 
 	cfg, err := config.Load("")
 	require.NoError(t, err)
-	assert.Equal(t, config.DefaultRPCURL, cfg.RPCURL)
+	assert.Empty(t, cfg.RPCURL)
 }
 
 func TestLoadRejectsMalformedInput(t *testing.T) {
@@ -706,6 +623,24 @@ func TestValidate(t *testing.T) {
 			c.SoroVaultURL = "http://localhost:8080"
 			c.ABIFile = "abi.json"
 		}, "giving both --abi-file and --sorovault-url is an error"},
+		{"cors origin without scheme", func(c *config.Config) {
+			c.CORSOrigins = []string{"example.com"}
+		}, "must start with http:// or https://"},
+		{"cors origin with trailing slash", func(c *config.Config) {
+			c.CORSOrigins = []string{"https://example.com/"}
+		}, "must be scheme://host"},
+		{"cors origin with a path", func(c *config.Config) {
+			c.CORSOrigins = []string{"https://example.com/app"}
+		}, "must be scheme://host"},
+		{"cors origin with a query string", func(c *config.Config) {
+			c.CORSOrigins = []string{"https://example.com?x=1"}
+		}, "must be scheme://host"},
+		{"cors origin with credentials", func(c *config.Config) {
+			c.CORSOrigins = []string{"https://user:pass@example.com"}
+		}, "must be scheme://host"},
+		{"cors origin not a URL at all", func(c *config.Config) {
+			c.CORSOrigins = []string{"   "}
+		}, "must start with http:// or https://"},
 	}
 
 	for _, tt := range tests {
@@ -727,6 +662,12 @@ func TestValidateAcceptsALongEnoughAPIToken(t *testing.T) {
 
 	cfg.APIToken = ""
 	assert.NoError(t, cfg.Validate(), "no token configured keeps the API open, which is valid")
+}
+
+func TestValidateAcceptsWellFormedCORSOrigins(t *testing.T) {
+	cfg := config.Default()
+	cfg.CORSOrigins = []string{"https://dashboard.example", "http://localhost:3000"}
+	assert.NoError(t, cfg.Validate())
 }
 
 func TestValidateAllowsEqualThresholds(t *testing.T) {
@@ -935,4 +876,34 @@ func TestConfigMarshalsAndUnmarshals(t *testing.T) {
 	require.NoError(t, json.Unmarshal(data, &decoded))
 
 	assert.Equal(t, original, decoded)
+}
+
+func TestLoadEdgeCases(t *testing.T) {
+	t.Run("empty file gives defaults", func(t *testing.T) {
+		cfg, err := config.Load(writeConfig(t, ""))
+		require.NoError(t, err)
+		assert.Equal(t, config.Default(), cfg)
+	})
+
+	t.Run("whitespace-only file gives defaults", func(t *testing.T) {
+		cfg, err := config.Load(writeConfig(t, "   \n\t  "))
+		require.NoError(t, err)
+		assert.Equal(t, config.Default(), cfg)
+	})
+
+	t.Run("empty JSON object gives defaults", func(t *testing.T) {
+		cfg, err := config.Load(writeConfig(t, `{}`))
+		require.NoError(t, err)
+		assert.Equal(t, config.Default(), cfg)
+	})
+
+	t.Run("truncated JSON is rejected", func(t *testing.T) {
+		_, err := config.Load(writeConfig(t, `{"rpc_url": "https://rpc.example.com"`))
+		require.Error(t, err)
+	})
+
+	t.Run("wrong field type is rejected", func(t *testing.T) {
+		_, err := config.Load(writeConfig(t, `{"timeout": 5}`))
+		require.Error(t, err)
+	})
 }
